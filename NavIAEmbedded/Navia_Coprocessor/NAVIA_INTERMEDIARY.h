@@ -1,18 +1,11 @@
-#ifndef NAVIA_INTERMEDIARY.h
-#define NAVIA_INTERMEDIARY_h
+#ifndef NAVIA_INTERMEDIARY_H
+#define NAVIA_INTERMEDIARY_H
+
+#include "secrets.h"
 
 char echoBuf[128];
 int echoIdx = 0;
-/*
-const char* ssid = "YOUR_WIFI_SSID";   //Enter SSID
-const char* password = "YOUR_WIFI_PASSWORD";  //Enter Password
-*/
-const char* ssid = "INFINITUMD0E4";   //Enter SSID
-const char* password = "YOUR_WIFI_PASSWORD";  //Enter Password
-/*
-const char *ssid = "YOUR_WIFI_SSID";
-const char *password = "YOUR_WIFI_PASSWORD";
-*/
+
 //WEBSOCKETS THINGS
 #include <WiFi.h>
 #include <ArduinoWebsockets.h>
@@ -21,8 +14,6 @@ using namespace websockets;
 WebsocketsServer server;
 WebsocketsClient client; // This holds the currently connected controller
 bool wifiEnabled = false; // Logic flag to turn radio on/off
-// Configuración del servidor WebSocket
-const char* serverAddress = "192.168.1.100";  // Dirección IP del servidor Flask
 const int serverPort = 8000;
 
 static TaskHandle_t Manual_Control = NULL;

@@ -83,7 +83,7 @@ double radsSP = 0;  //ROS compliant.
 #elif DEVICE_ID == 3
 #define INITIAL_KP_POS 1.6
 #define INITIAL_KI_POS 0.0
-#define INITIAL_KD_POS 0.0
+#define INITIAL_KD_POS 0
 #define INITIAL_KP_SPD 1.8
 #define INITIAL_KI_SPD 2.5
 #define INITIAL_KD_SPD 0.001
@@ -201,6 +201,6 @@ int16_t readRawAngle() {
 
 #include "Device_Networking.h"
 #include "Movement_Control.h"
-#include "BTS7960.H"
+#include "BTS7960.h"
 
 #endif

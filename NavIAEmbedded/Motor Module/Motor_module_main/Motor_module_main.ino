@@ -156,7 +156,7 @@ void loop() {
 }
 
 
-void IRAM_ATTR encoderISRTimer() {
+void IRAM_ATTR encoderISRTimer() {  
   if (EncoderReading_Task != NULL) {
     BaseType_t woken = pdFALSE;
     vTaskNotifyGiveFromISR(EncoderReading_Task, &woken);
@@ -306,8 +306,8 @@ void MotorTask(void *parameters) {
     float controlOutput = Kp_spd * error_spd + Ki_spd * integral_spd + Kd_spd * derivative_spd;
     prev_error_spd = error_spd;
 
-    float pwmCmd = (controlOutput / 11.4) * 255.0f;
-    pwmCmd = constrain(pwmCmd, -255, 255);
+    float pwmCmd = (controlOutput / 11.4f) * 100.0f;
+    pwmCmd = constrain(pwmCmd, -100, 100);
 
     motor.move(pwmCmd);
     if (debug_on) {
